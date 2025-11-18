@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://service.stu.cn.ua/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="supplierservice" targetNamespace="http://service.stu.cn.ua/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://service.stu.cn.ua/" elementFormDefault="unqualified" targetNamespace="http://service.stu.cn.ua/" version="1.0">
+
+  <xs:element name="addSupplier" type="tns:addSupplier"/>
+
+  <xs:element name="addSupplierResponse" type="tns:addSupplierResponse"/>
+
+  <xs:element name="deleteSupplier" type="tns:deleteSupplier"/>
+
+  <xs:element name="deleteSupplierResponse" type="tns:deleteSupplierResponse"/>
+
+  <xs:element name="getAllSuppliers" type="tns:getAllSuppliers"/>
+
+  <xs:element name="getAllSuppliersResponse" type="tns:getAllSuppliersResponse"/>
+
+  <xs:element name="updateSupplier" type="tns:updateSupplier"/>
+
+  <xs:element name="updateSupplierResponse" type="tns:updateSupplierResponse"/>
+
+  <xs:complexType name="addSupplier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="supplier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="address" type="xs:string"/>
+      <xs:element minOccurs="0" name="contact" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="goodsSet" nillable="true" type="tns:goods"/>
+      <xs:element minOccurs="0" name="id" type="xs:long"/>
+      <xs:element minOccurs="0" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" name="specialization" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="goods">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="id" type="xs:long"/>
+      <xs:element minOccurs="0" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" name="price" type="xs:decimal"/>
+      <xs:element name="quantity" type="xs:int"/>
+      <xs:element minOccurs="0" name="supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addSupplierResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateSupplier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateSupplierResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteSupplier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Supplier" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteSupplierResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAllSuppliers">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAllSuppliersResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="Supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getAllSuppliersResponse">
+    <wsdl:part element="tns:getAllSuppliersResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateSupplier">
+    <wsdl:part element="tns:updateSupplier" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteSupplierResponse">
+    <wsdl:part element="tns:deleteSupplierResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addSupplierResponse">
+    <wsdl:part element="tns:addSupplierResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteSupplier">
+    <wsdl:part element="tns:deleteSupplier" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addSupplier">
+    <wsdl:part element="tns:addSupplier" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateSupplierResponse">
+    <wsdl:part element="tns:updateSupplierResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllSuppliers">
+    <wsdl:part element="tns:getAllSuppliers" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="SupplierService">
+    <wsdl:operation name="addSupplier">
+      <wsdl:input message="tns:addSupplier" name="addSupplier">
+    </wsdl:input>
+      <wsdl:output message="tns:addSupplierResponse" name="addSupplierResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateSupplier">
+      <wsdl:input message="tns:updateSupplier" name="updateSupplier">
+    </wsdl:input>
+      <wsdl:output message="tns:updateSupplierResponse" name="updateSupplierResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteSupplier">
+      <wsdl:input message="tns:deleteSupplier" name="deleteSupplier">
+    </wsdl:input>
+      <wsdl:output message="tns:deleteSupplierResponse" name="deleteSupplierResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllSuppliers">
+      <wsdl:input message="tns:getAllSuppliers" name="getAllSuppliers">
+    </wsdl:input>
+      <wsdl:output message="tns:getAllSuppliersResponse" name="getAllSuppliersResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="supplierserviceSoapBinding" type="tns:SupplierService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="addSupplier">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="addSupplier">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="addSupplierResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateSupplier">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="updateSupplier">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="updateSupplierResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteSupplier">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteSupplier">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteSupplierResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllSuppliers">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getAllSuppliers">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAllSuppliersResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="supplierservice">
+    <wsdl:port binding="tns:supplierserviceSoapBinding" name="SupplierServiceImplPort">
+      <soap:address location="http://localhost:8080/Babko_lab6/services/supplierservice"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

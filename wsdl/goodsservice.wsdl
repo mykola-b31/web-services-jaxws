@@ -1,0 +1,190 @@
+<?xml version='1.0' encoding='UTF-8'?><wsdl:definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:tns="http://service.stu.cn.ua/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:ns1="http://schemas.xmlsoap.org/soap/http" name="goodsservice" targetNamespace="http://service.stu.cn.ua/">
+  <wsdl:types>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://service.stu.cn.ua/" elementFormDefault="unqualified" targetNamespace="http://service.stu.cn.ua/" version="1.0">
+
+  <xs:element name="addGoods" type="tns:addGoods"/>
+
+  <xs:element name="addGoodsResponse" type="tns:addGoodsResponse"/>
+
+  <xs:element name="deleteGoods" type="tns:deleteGoods"/>
+
+  <xs:element name="deleteGoodsResponse" type="tns:deleteGoodsResponse"/>
+
+  <xs:element name="getAllGoods" type="tns:getAllGoods"/>
+
+  <xs:element name="getAllGoodsResponse" type="tns:getAllGoodsResponse"/>
+
+  <xs:element name="updateGoods" type="tns:updateGoods"/>
+
+  <xs:element name="updateGoodsResponse" type="tns:updateGoodsResponse"/>
+
+  <xs:complexType name="addGoods">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Goods" type="tns:goods"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="goods">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="id" type="xs:long"/>
+      <xs:element minOccurs="0" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" name="price" type="xs:decimal"/>
+      <xs:element name="quantity" type="xs:int"/>
+      <xs:element minOccurs="0" name="supplier" type="tns:supplier"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="supplier">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="address" type="xs:string"/>
+      <xs:element minOccurs="0" name="contact" type="xs:string"/>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="goodsSet" nillable="true" type="tns:goods"/>
+      <xs:element minOccurs="0" name="id" type="xs:long"/>
+      <xs:element minOccurs="0" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" name="specialization" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="addGoodsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Goods" type="tns:goods"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteGoods">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Goods" type="xs:long"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="deleteGoodsResponse">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAllGoods">
+    <xs:sequence/>
+  </xs:complexType>
+
+  <xs:complexType name="getAllGoodsResponse">
+    <xs:sequence>
+      <xs:element maxOccurs="unbounded" minOccurs="0" name="Goods" type="tns:goods"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateGoods">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Goods" type="tns:goods"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="updateGoodsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Goods" type="tns:goods"/>
+    </xs:sequence>
+  </xs:complexType>
+
+</xs:schema>
+  </wsdl:types>
+  <wsdl:message name="getAllGoods">
+    <wsdl:part element="tns:getAllGoods" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteGoodsResponse">
+    <wsdl:part element="tns:deleteGoodsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="getAllGoodsResponse">
+    <wsdl:part element="tns:getAllGoodsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateGoodsResponse">
+    <wsdl:part element="tns:updateGoodsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addGoodsResponse">
+    <wsdl:part element="tns:addGoodsResponse" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="addGoods">
+    <wsdl:part element="tns:addGoods" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="deleteGoods">
+    <wsdl:part element="tns:deleteGoods" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:message name="updateGoods">
+    <wsdl:part element="tns:updateGoods" name="parameters">
+    </wsdl:part>
+  </wsdl:message>
+  <wsdl:portType name="GoodsService">
+    <wsdl:operation name="addGoods">
+      <wsdl:input message="tns:addGoods" name="addGoods">
+    </wsdl:input>
+      <wsdl:output message="tns:addGoodsResponse" name="addGoodsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteGoods">
+      <wsdl:input message="tns:deleteGoods" name="deleteGoods">
+    </wsdl:input>
+      <wsdl:output message="tns:deleteGoodsResponse" name="deleteGoodsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllGoods">
+      <wsdl:input message="tns:getAllGoods" name="getAllGoods">
+    </wsdl:input>
+      <wsdl:output message="tns:getAllGoodsResponse" name="getAllGoodsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateGoods">
+      <wsdl:input message="tns:updateGoods" name="updateGoods">
+    </wsdl:input>
+      <wsdl:output message="tns:updateGoodsResponse" name="updateGoodsResponse">
+    </wsdl:output>
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="goodsserviceSoapBinding" type="tns:GoodsService">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="addGoods">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="addGoods">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="addGoodsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="deleteGoods">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="deleteGoods">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="deleteGoodsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="getAllGoods">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="getAllGoods">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="getAllGoodsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="updateGoods">
+      <soap:operation soapAction="" style="document"/>
+      <wsdl:input name="updateGoods">
+        <soap:body use="literal"/>
+      </wsdl:input>
+      <wsdl:output name="updateGoodsResponse">
+        <soap:body use="literal"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="goodsservice">
+    <wsdl:port binding="tns:goodsserviceSoapBinding" name="GoodsServiceImplPort">
+      <soap:address location="http://localhost:8080/Babko_lab6/services/goodsservice"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
